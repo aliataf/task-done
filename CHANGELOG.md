@@ -4,6 +4,16 @@ All notable changes to the "task-done" extension are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.3.0] - 2026-12-21
+
+### Added
+
+- `taskDone.closeOnlyFileTabs` setting (default: `true`). Thanks to [@joellemd](https://github.com/joellemd) for the contribution ([#1](https://github.com/aliataf/task-done/pull/1)).
+
+### Changed
+
+- Task Done now closes only file tabs and leaves webviews (such as the Claude Code panel) and terminals open. Set `taskDone.closeOnlyFileTabs` to `false` to close every tab as before.
+
 ## [1.2.0]
 
 ### Added
