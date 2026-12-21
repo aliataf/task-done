@@ -5,7 +5,7 @@
 			"label": "watch",
 			"type": "npm",
 			"script": "watch",
-			"problemMatcher": "$tsc-watch",
+			"problemMatcher": "$esbuild-watch",
 			"isBackground": true,
 			"presentation": {
 				"reveal": "never",
@@ -15,28 +15,15 @@
 				"kind": "build",
 				"isDefault": true
 			},
-			"detail": "Webpack watch mode for development"
-		},
-		{
-			"label": "test-watch",
-			"type": "npm",
-			"script": "test-watch",
-			"problemMatcher": "$tsc-watch",
-			"isBackground": true,
-			"presentation": {
-				"reveal": "never",
-				"panel": "dedicated"
-			},
-			"group": "build",
-			"detail": "TypeScript watch mode for tests"
+			"detail": "esbuild watch mode for development"
 		},
 		{
 			"label": "compile",
 			"type": "npm",
 			"script": "compile",
-			"problemMatcher": "$tsc",
+			"problemMatcher": ["$tsc", "$eslint-stylish"],
 			"group": "build",
-			"detail": "Production webpack build"
+			"detail": "Type-check, lint and bundle the extension"
 		},
 		{
 			"label": "lint",

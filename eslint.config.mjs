@@ -1,15 +1,13 @@
 import eslint from '@eslint/js';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
-export default tseslint.config(
+export default defineConfig(
+	globalIgnores(['out/**', 'dist/**', 'node_modules/**', '.vscode-test/**']),
 	eslint.configs.recommended,
-	...tseslint.configs.recommended,
+	tseslint.configs.recommended,
 	{
 		files: ['src/**/*.ts'],
-		languageOptions: {
-			ecmaVersion: 2022,
-			sourceType: 'module',
-		},
 		rules: {
 			'@typescript-eslint/naming-convention': 'warn',
 			'curly': 'warn',
@@ -17,7 +15,4 @@ export default tseslint.config(
 			'no-throw-literal': 'warn',
 		},
 	},
-	{
-		ignores: ['out/**', 'dist/**', '**/*.d.ts', 'node_modules/**'],
-	}
 );

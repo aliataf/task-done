@@ -2,10 +2,14 @@
   "name": "task-done",
   "displayName": "Task Done",
   "description": "Close all opened tabs and collapse folders in explorer when the task is done",
-  "version": "1.1.7",
+  "version": "1.2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/aliataf/task-done.git"
+  },
+  "homepage": "https://github.com/aliataf/task-done#readme",
+  "bugs": {
+    "url": "https://github.com/aliataf/task-done/issues"
   },
   "license": "MIT",
   "publisher": "aliataf",
@@ -15,17 +19,32 @@
   "categories": [
     "Other"
   ],
+  "keywords": [
+    "close tabs",
+    "close editors",
+    "collapse folders",
+    "explorer",
+    "cleanup"
+  ],
   "main": "./dist/extension.js",
+  "browser": "./dist/extension.js",
   "icon": "images/task-done.png",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
   "contributes": {
     "commands": [
       {
         "command": "task-done.taskDone",
         "title": "Task Done",
-        "icon": {
-          "light": "./images/task-done.png",
-          "dark": "./images/task-done.png"
-        }
+        "icon": "images/task-done.svg"
       }
     ],
     "menus": {
@@ -34,37 +53,39 @@
           "command": "task-done.taskDone",
           "group": "navigation"
         }
+      ],
+      "view/title": [
+        {
+          "command": "task-done.taskDone",
+          "when": "view == workbench.explorer.fileView",
+          "group": "navigation"
+        }
       ]
     }
   },
   "scripts": {
     "vscode:prepublish": "npm run package",
-    "compile": "webpack",
-    "watch": "webpack --watch",
-    "package": "webpack --mode production --devtool hidden-source-map",
-    "test-compile": "tsc -p ./",
-    "test-watch": "tsc -watch -p ./",
-    "pretest": "npm run test-compile && npm run lint",
-    "lint": "eslint src --ext ts",
-    "test": "node ./out/test/runTest.js"
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p .",
+    "pretest": "npm run compile-tests && npm run compile",
+    "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/glob": "9.0.0",
+    "@eslint/js": "10.0.1",
     "@types/mocha": "10.0.10",
-    "@types/node": "25.0.3",
+    "@types/node": "24.19.5",
     "@types/vscode": "1.78.0",
-    "@typescript-eslint/eslint-plugin": "8.52.0",
-    "@typescript-eslint/parser": "8.52.0",
-    "@vscode/test-electron": "2.5.2",
-    "@vscode/vsce": "3.7.1",
-    "eslint": "9.39.2",
-    "glob": "13.0.0",
-    "mocha": "11.7.5",
-    "ovsx": "0.10.8",
-    "ts-loader": "9.5.4",
-    "typescript": "5.9.3",
-    "typescript-eslint": "8.52.0",
-    "webpack": "5.104.1",
-    "webpack-cli": "6.0.1"
+    "@vscode/test-cli": "0.0.16",
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "ovsx": "1.5.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
   }
 }

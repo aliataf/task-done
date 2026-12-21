@@ -4,3 +4,4 @@ node_modules
 .vscode-test/
 .vscode-test-user-data/
 *.vsix
+.DS_Store

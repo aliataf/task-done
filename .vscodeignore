@@ -1,12 +1,19 @@
+# Ship only what the extension needs at runtime: package.json, README, CHANGELOG, LICENSE,
+# dist/extension.js and the two icons.
+.github/**
 .vscode/**
 .vscode-test/**
-out/**
+.vscode-test-user-data/**
+.vscode-test.mjs
 node_modules/**
+out/**
 src/**
+images/preview.gif
 .gitignore
-.yarnrc
-vsc-extension-quickstart.md
-**/tsconfig.json
-**/.eslintrc.json
+esbuild.js
+eslint.config.mjs
+tsconfig.json
+package-lock.json
 **/*.map
 **/*.ts
+**/*.vsix

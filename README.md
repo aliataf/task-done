@@ -1,21 +1,33 @@
 # Task Done
 
-Extension that closes all open tabs in the current window and collapses the file tree.
+One click to wrap up a task: closes every open editor tab in the current window and collapses all folders in the Explorer.
 
 ## Preview
 
-<img src=https://raw.githubusercontent.com/aliataf/task-done/4adc4c25ebc0b7b11697cef4b972244c66c157ee/images/preview.gif width=280% height=100%>
+![Task Done preview](https://raw.githubusercontent.com/aliataf/task-done/4adc4c25ebc0b7b11697cef4b972244c66c157ee/images/preview.gif)
+
+## Usage
+
+Click the green check mark in the editor title bar or in the Explorer title bar, or run **Task Done** from the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
+
+To use a keyboard shortcut, open **Keyboard Shortcuts** and assign a key to the `task-done.taskDone` command.
+
+Works in VS Code 1.78 and later, including VS Code for the Web ([vscode.dev](https://vscode.dev), [github.dev](https://github.dev)).
+
+## Development
+
+```bash
+npm install     # install dependencies
+npm run watch   # rebuild on change, then press F5 to launch the extension
+npm test        # type-check, lint, bundle and run the integration tests
+```
+
+Releases are published to the VS Code Marketplace and Open VSX by pushing a `v*` tag that matches the version in `package.json`.
 
 ## Release Notes
 
-### 1.0.0
-
-This is the first stable version of the extension.
-
-### 1.0.1
-
-- Licensed the extension under the MIT license.
+See the [changelog](https://github.com/aliataf/task-done/blob/main/CHANGELOG.md).
 
 ## License
 
-[MIT](https://github.com/aliataf/log/blob/main/LICENSE) © [Ali Ataf](https://www.aliataf.me)
+[MIT](https://github.com/aliataf/task-done/blob/main/LICENSE) © [Ali Ataf](https://www.aliataf.me)
