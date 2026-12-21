@@ -73,6 +73,35 @@ suite('Task Done Extension Test Suite', () => {
 		assert.strictEqual(vscode.window.visibleTextEditors.length, 0);
 	});
 
+	test('Command should not close webview tabs', async () => {
+		const panel = vscode.window.createWebviewPanel('taskDoneTest', 'Webview', vscode.ViewColumn.One, {});
+		const doc = await vscode.workspace.openTextDocument({ content: 'File' });
+		await vscode.window.showTextDocument(doc, { viewColumn: vscode.ViewColumn.One, preview: false });
+		await waitFor(() => openTabCount() === 2);
+
+		await vscode.commands.executeCommand(COMMAND_ID);
+
+		await waitFor(() => openTabCount() === 1);
+		const remaining = vscode.window.tabGroups.all.flatMap((group) => group.tabs);
+		assert.ok(remaining.every((tab) => tab.input instanceof vscode.TabInputWebview));
+		panel.dispose();
+	});
+
+	test('Command should close webview tabs when closeOnlyFileTabs is disabled', async () => {
+		const config = vscode.workspace.getConfiguration('taskDone');
+		await config.update('closeOnlyFileTabs', false, vscode.ConfigurationTarget.Global);
+		try {
+			vscode.window.createWebviewPanel('taskDoneTest', 'Webview', vscode.ViewColumn.One, {});
+			await waitFor(() => openTabCount() === 1);
+
+			await vscode.commands.executeCommand(COMMAND_ID);
+
+			await waitFor(() => openTabCount() === 0);
+		} finally {
+			await config.update('closeOnlyFileTabs', undefined, vscode.ConfigurationTarget.Global);
+		}
+	});
+
 	test('Command should be safe to run with no editors', async () => {
 		await vscode.commands.executeCommand('workbench.action.closeAllEditors');
 		await waitFor(() => openTabCount() === 0);

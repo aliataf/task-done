@@ -1,6 +1,10 @@
 # Task Done
 
-One click to wrap up a task: closes every open editor tab in the current window and collapses all folders in the Explorer.
+One click to wrap up a task: closes every open file tab in the current window and collapses all folders in the Explorer. Non-file tabs such as webviews (e.g. the Claude Code panel) and terminals are left open.
+
+## Settings
+
+- `taskDone.closeOnlyFileTabs` (default: `true`): close only file tabs. Set to `false` to close every tab, including webviews and terminals.
 
 ## Preview
 
